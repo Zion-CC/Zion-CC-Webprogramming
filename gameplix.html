@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gameplixx, Archive of Play</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#090A0D; --ink-soft:#15171D; --card:#15161B; --card-dim:#1C1E26;
+  --text:#EDE5D2; --muted:#9C9789; --gold:#D4AF37; --gold-bright:#F1CB5C; --gold-deep:#8A6B1A; --rule:#33353D;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+
+body{margin:0;background:var(--ink);color:var(--text);font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:0;opacity:.05;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+header,nav,section,footer{position:relative;z-index:1}
+h1,h2{font-family:Fraunces,serif;margin:0}
+.mono{font-family:'IBM Plex Mono',monospace}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spinIn{from{opacity:0;transform:rotate(-18deg) scale(.7)}to{opacity:1;transform:rotate(0) scale(1)}}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes goldPulse{0%,100%{box-shadow:0 0 0 0 rgba(212,175,55,0)}50%{box-shadow:0 0 22px 4px rgba(212,175,55,.32)}}
+@keyframes shimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+
+/* hero */
+.hero{padding:5rem 6vw;border-bottom:1px solid var(--rule)}
+.brand{display:inline-flex;align-items:center;gap:.6rem;margin-bottom:3rem;opacity:0;animation:fadeUp .8s .05s var(--ease) forwards}
+.brand svg{width:34px;height:34px;animation:spinIn 1s .05s var(--ease) both}
+.brand-name{font-family:'IBM Plex Mono',monospace;font-size:.92rem;letter-spacing:.16em}
+.brand-name b{color:var(--gold);font-weight:500}
+.eyebrow{font:.78rem 'IBM Plex Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;opacity:0;animation:fadeUp .8s .2s var(--ease) forwards}
+.hero h1{font-size:clamp(2.6rem,6vw,5.2rem);font-weight:600;line-height:1.02;max-width:18ch;opacity:0;animation:fadeUp .9s .36s var(--ease) forwards;
+  background:linear-gradient(100deg,var(--text) 30%,var(--gold-bright) 48%,var(--gold) 56%,var(--text) 75%);
+  background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fadeUp .9s .36s var(--ease) forwards, shimmer 9s linear 1.4s infinite}
+.hero p{max-width:46ch;margin-top:1.6rem;font-size:1.05rem;line-height:1.6;color:var(--muted);opacity:0;animation:fadeUp .9s .52s var(--ease) forwards}
+
+/* nav, squares match the overview grid below it in spot and size */
+.index{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--rule);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:20}
+.index a{position:relative;background:rgba(9,10,13,.92);text-decoration:none;padding:1.3rem 1rem;text-align:center;font:.76rem 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);transition:color .35s var(--ease),background .35s var(--ease);backdrop-filter:blur(6px)}
+.index a:hover,.index a.is-active{color:var(--gold-bright)}
+.index a:hover{background:var(--ink-soft)}
+.index .num{display:block;font-size:.68rem;color:var(--gold);margin-bottom:.3rem;transition:transform .35s var(--ease)}
+.index a:hover .num{transform:translateX(3px)}
+.nav-indicator{position:absolute;bottom:-1px;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold-deep),var(--gold-bright));transition:left .5s var(--ease),width .5s var(--ease);box-shadow:0 0 10px 1px rgba(212,175,55,.5)}
+@media (max-width:760px){.index{grid-template-columns:repeat(2,1fr)}}
+
+/* overview */
+.overview{padding:3.5rem 6vw 1rem}
+.overview-label{font:.74rem 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:1.4rem}
+.overview-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.overview-cell{background:var(--ink);padding:1.3rem 1rem;text-align:center;opacity:0;transform:translateY(18px) scale(.96);transition:opacity .7s var(--ease),transform .7s var(--ease),background .35s var(--ease),box-shadow .35s var(--ease)}
+.overview-cell.is-visible{opacity:1;transform:translateY(0) scale(1)}
+.overview-cell:hover{background:var(--ink-soft);box-shadow:inset 0 0 0 1px rgba(212,175,55,.4)}
+.overview-cell .dial{width:64px;margin:0 auto .6rem}
+.overview-cell .name{font-size:.82rem;font-weight:500}
+.overview-cell .genre{font:.66rem 'IBM Plex Mono',monospace;color:var(--muted);margin-top:.2rem}
+@media (max-width:760px){.overview-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* exhibits */
+.exhibit{padding:6rem 6vw;border-bottom:1px solid var(--rule);scroll-margin-top:60px}
+.exhibit-head{display:flex;align-items:baseline;gap:1.2rem;margin-bottom:2.6rem;flex-wrap:wrap;opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.exhibit-head.is-visible{opacity:1;transform:translateY(0)}
+.specimen-no{font:.8rem 'IBM Plex Mono',monospace;color:var(--accent);border:1px solid var(--accent);padding:.25rem .6rem;border-radius:2px;transition:box-shadow .4s var(--ease)}
+.specimen-no:hover{box-shadow:0 0 12px 1px rgba(212,175,55,.35)}
+.classification{font:.78rem 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+.card{background:var(--card);color:var(--text);border-radius:6px;position:relative;display:grid;grid-template-columns:1.3fr 1fr;overflow:hidden;
+  box-shadow:0 24px 60px -20px rgba(0,0,0,.7),inset 0 0 0 1px rgba(212,175,55,.08);opacity:0;transform:translateY(32px);
+  transition:opacity .85s var(--ease),transform .65s var(--ease),box-shadow .5s var(--ease)}
+.card.is-visible{opacity:1;transform:translateY(0)}
+.card:hover{transform:translateY(-8px);box-shadow:0 36px 80px -18px rgba(0,0,0,.8),inset 0 0 0 1px rgba(212,175,55,.28)}
+.card::before,.card::after{content:"";position:absolute;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--ink);box-shadow:inset 0 0 0 1px rgba(212,175,55,.25)}
+.card::before{left:36px}
+.card::after{right:36px}
+
+.card-main{padding:3rem 2.6rem;border-right:1px dashed rgba(212,175,55,.22)}
+.card-title{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:600;line-height:1.05;color:var(--text)}
+.card-sub{margin-top:.5rem;font:.82rem 'IBM Plex Mono',monospace;color:var(--muted)}
+.card-sub strong{color:var(--accent)}
+.note-label{margin-top:2.2rem;font:.72rem 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.note{margin-top:.6rem;font-size:1rem;line-height:1.65;max-width:54ch;color:var(--text);opacity:.92}
+.fields{margin-top:2rem;display:grid;gap:1rem}
+.field{border-top:1px solid rgba(212,175,55,.16);padding-top:.7rem;transition:border-color .4s var(--ease)}
+.field:hover{border-color:rgba(212,175,55,.45)}
+.field .k{font:.7rem 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.field .v{margin-top:.3rem;font-size:.94rem;line-height:1.5;color:var(--text);opacity:.88}
+
+.card-side{background:var(--card-dim);padding:3rem 2rem;display:flex;flex-direction:column;align-items:center;gap:1.6rem;text-align:center}
+.dial{width:170px}
+.score{font:2.4rem 'IBM Plex Mono',monospace;color:var(--accent);margin-top:-1.6rem}
+.score em{font-style:normal;font-size:1rem;color:var(--muted)}
+.caption{font:.68rem 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.icon-box{width:54px;height:54px;border-radius:50%;border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;
+  animation:drift 5s ease-in-out infinite, goldPulse 3.4s ease-in-out infinite;transition:transform .5s var(--ease),background .4s var(--ease)}
+.card:hover .icon-box{transform:scale(1.14) rotate(8deg);background:rgba(212,175,55,.08)}
+.credit{margin-top:.8rem;font-size:.82rem;color:var(--muted);line-height:1.5}
+.credit strong{display:block;color:var(--text);font-size:.9rem}
+@media (max-width:780px){.card{grid-template-columns:1fr}.card-main{border-right:none;border-bottom:1px dashed rgba(212,175,55,.22)}}
+
+/* footer */
+footer{padding:4rem 6vw 5rem;font-size:.85rem;color:var(--muted);line-height:1.7}
+footer h3{font:1rem 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-bright);margin-bottom:1rem}
+.credits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin:1.6rem 0 2.4rem}
+.credits-grid div{border-left:2px solid var(--gold-deep);padding-left:.9rem;transition:border-color .4s var(--ease)}
+.credits-grid div:hover{border-color:var(--gold-bright)}
+.credits-grid strong{display:block;color:var(--text);font-size:.88rem;margin-bottom:.2rem}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="brand">
+    <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#D4AF37" stroke-width="1.4"/><path d="M20 5 L33 13 V27 L20 35 L7 27 V13 Z" fill="none" stroke="#D4AF37" stroke-width="1.2"/><path d="M14 24 V16 L20 20 L26 16 V24" fill="none" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="brand-name">GAME<b>PLIXX</b></span>
+  </div>
+  <div class="eyebrow">Catalog No. 001, A Five Case Survey</div>
+  <h1>Archive of Play</h1>
+  <p>Five exhibits, five genres, one question each time: what did this game actually change. Curator's notes are independent commentary, not quoted reviews. Every title remains the property of its original developer and publisher, credited at each station and again in the footer.</p>
+</header>
+
+<nav class="index" id="nav" aria-label="Jump to exhibit"><div class="nav-indicator" id="navIndicator"></div></nav>
+
+<section class="overview">
+  <div class="overview-label">Overview, all five at a glance</div>
+  <div class="overview-grid" id="overviewGrid"></div>
+</section>
+
+<div id="exhibits"></div>
+
+<footer>
+  <h3>Credits and rights</h3>
+  <p>This page is an independent, non-commercial fan showcase built for appreciation and discussion, not affiliated with or endorsed by any company named below. All titles, characters, and logos remain the property of their owners, none of which are reproduced here, only original commentary and original graphics.</p>
+  <div class="credits-grid" id="creditsGrid"></div>
+  <p>Curator scores are this page's own original, subjective ratings, not figures from any review outlet, and reception notes are paraphrased summaries rather than quoted criticism.</p>
+</footer>
+
+<script>
+const GAMES = [
+  { id:'moba', accent:'#D4AF37', no:'EX-01', genre:'MOBA, Multiplayer Online Battle Arena', tag:'MOBA',
+    title:'League of Legends', dev:'Riot Games', extra:'', year:2009,
+    note:"League took the three-lane, last-hit structure born in a Warcraft III mod and built an entire studio, and eventually an entire esport, around it. Its real innovation was not the map but the cadence: short matches, a champion roster that kept expanding, and a free-to-entry model that let competitive depth reach a mass audience rather than a niche one.",
+    reception:'Generally seen as the title that proved a MOBA could carry a global competitive scene on its own, with Worlds growing into one of the largest events in esports.',
+    impact:'Set the template that most lane-based competitive games since have measured themselves against, and helped move esports viewership into mainstream sports media.',
+    score:8.6, icon:'<circle cx="13" cy="13" r="2" fill="A"/><path d="M13 2 V11" stroke="A" stroke-width="2"/><path d="M3 22 L11 14" stroke="A" stroke-width="2"/><path d="M23 22 L15 14" stroke="A" stroke-width="2"/>',
+    rights:'Riot Games, Inc.' },
+
+  { id:'fps', accent:'#B8860B', no:'EX-02', genre:'FPS, First Person Shooter', tag:'FPS',
+    title:'Call of Duty, Black Ops III', dev:'Treyarch', extra:'published by Activision', year:2015,
+    note:"Black Ops III leaned further into movement than any mainline entry before it, adding thrust jumps and wall running to a series mostly known for grounded combat. The campaign experimented with a heavier, more disorienting tone, and the Zombies mode kept expanding into its own self-contained mythology that many players followed more closely than the main story.",
+    reception:'Reviewers were split, praising the movement systems and Zombies content while some felt the campaign\'s structure and tone were a harder sell than prior entries.',
+    impact:'Pushed the franchise\'s multiplayer toward faster vertical traversal, an approach later entries both built on and pulled back from.',
+    score:7.4, icon:'<circle cx="13" cy="13" r="9" fill="none" stroke="A" stroke-width="1.6"/><path d="M13 2 V8 M13 18 V24 M2 13 H8 M18 13 H24" stroke="A" stroke-width="1.6"/>',
+    rights:'Activision Publishing, Inc. and Treyarch' },
+
+  { id:'platform', accent:'#F0C419', no:'EX-03', genre:'Platform, Side Scrolling Action', tag:'Platform',
+    title:'Super Mario Bros.', dev:'Nintendo', extra:'directed by Shigeru Miyamoto', year:1985,
+    note:"What still holds up is the curve, not the jump itself. Every early level teaches one rule, then asks the player to combine it with the last one, and the difficulty rises almost entirely through level design rather than added mechanics. That restraint, building a whole genre's vocabulary from a run button and a jump button, is the part later platformers spent decades trying to match.",
+    reception:'Widely credited as the game that legitimized side scrolling platformers as a genre and helped restore consumer confidence in home consoles after the mid 1980s downturn.',
+    impact:'Its level grammar, run, jump, power up, hazard, became the shared starting point for nearly every platformer that followed it.',
+    score:9.1, icon:'<path d="M3 20 H9 V20 H3 Z M9 20 V14 H17 V20 Z M17 20 H23" fill="none" stroke="A" stroke-width="1.6"/><circle cx="13" cy="6" r="3" fill="A"/>',
+    rights:'Nintendo Co., Ltd.' },
+
+  { id:'rpg', accent:'#C9A227', no:'EX-04', genre:'RPG, Action Adventure Role Playing', tag:'RPG',
+    title:'The Legend of Zelda', dev:'Nintendo', extra:'directed by Shigeru Miyamoto', year:1986,
+    note:"Dropping the player into an open map with almost no instructions was a genuine risk in 1986, and it paid off by turning exploration itself into the reward loop. The battery save, still a novelty at the time, meant a quest could finally outlast a single sitting. Decades of open world structure trace back to this one disk: find a clue, find a tool, use the tool to reach a new area.",
+    reception:'Praised on release for its non-linear structure and sense of discovery, and frequently named among the most influential games ever made in retrospectives since.',
+    impact:'Established the explore, equip, unlock loop that underpins most modern open world and action adventure design.',
+    score:9.0, icon:'<path d="M13 3 L21 19 H5 Z" fill="none" stroke="A" stroke-width="1.6"/><path d="M13 11 L17 19 H9 Z" fill="A"/>',
+    rights:'Nintendo Co., Ltd.' },
+
+  { id:'arpg', accent:'#E8C766', no:'EX-05', genre:'ARPG, Action Role Playing', tag:'ARPG',
+    title:'Elden Ring', dev:'FromSoftware', extra:'published by Bandai Namco', year:2022,
+    note:"Elden Ring took FromSoftware's punishing combat and let it loose in a fully open world for the first time, and the surprise was how well the two ideas fit. The map rewards wandering off the marked path more than it punishes it, and the difficulty curve is softened not by easier fights but by more routes around any single one.",
+    reception:'Met with near universal critical acclaim and widely regarded as a high point for the studio, going on to win multiple Game of the Year awards.',
+    impact:'Proved that demanding, methodical combat could work at open world scale, which several major studios have since used as a reference point.',
+    score:9.6, icon:'<path d="M13 2 V18" stroke="A" stroke-width="2"/><path d="M8 6 H18" stroke="A" stroke-width="2"/><path d="M13 18 L9 23 H17 Z" fill="A"/>',
+    rights:'FromSoftware, Inc. / Bandai Namco Entertainment' },
+];
+
+const icon = g => g.icon.replace(/A/g, g.accent);
+const $ = sel => document.querySelector(sel);
+
+// nav
+$('#nav').insertAdjacentHTML('afterbegin', GAMES.map(g =>
+  `<a href="#${g.id}" data-target="${g.id}"><span class="num">${g.no}</span>${g.tag}</a>`).join(''));
+
+// overview strip
+$('#overviewGrid').innerHTML = GAMES.map(g => `
+  <div class="overview-cell" id="mini-${g.id}" data-score="${g.score}" data-accent="${g.accent}">
+    <div class="dial"></div><div class="name">${g.title}</div><div class="genre">${g.tag}</div>
+  </div>`).join('');
+
+// exhibit cards
+$('#exhibits').innerHTML = GAMES.map(g => `
+  <section class="exhibit" id="${g.id}" style="--accent:${g.accent}">
+    <div class="exhibit-head">
+      <span class="specimen-no">${g.no}</span><span class="classification">${g.genre}</span>
+    </div>
+    <div class="card">
+      <div class="card-main">
+        <h2 class="card-title">${g.title}</h2>
+        <div class="card-sub">Developed${g.extra.startsWith('published')?' by':' and published by'} <strong>${g.dev}</strong>${g.extra ? ', '+g.extra : ''} &middot; Released ${g.year}</div>
+        <div class="note-label">Curator's note</div>
+        <p class="note">${g.note}</p>
+        <div class="fields">
+          <div class="field"><div class="k">Critical reception</div><div class="v">${g.reception}</div></div>
+          <div class="field"><div class="k">Lasting impact</div><div class="v">${g.impact}</div></div>
+        </div>
+      </div>
+      <div class="card-side">
+        <div class="icon-box"><svg width="26" height="26" viewBox="0 0 26 26">${icon(g)}</svg></div>
+        <div class="dial" data-score="${g.score}" data-accent="${g.accent}"></div>
+        <div class="score"><span class="num">0.0</span><em>/10</em></div>
+        <div class="caption">Curator score, cultural footprint</div>
+        <div class="credit"><strong>All rights reserved by ${g.rights}</strong>${g.title} and all related material are trademarks of their respective owner.</div>
+      </div>
+    </div>
+  </section>`).join('');
+
+// footer credits
+$('#creditsGrid').innerHTML = GAMES.map(g =>
+  `<div><strong>${g.title}</strong>${g.rights}, ${g.year}</div>`).join('');
+
+// ---- dial gauge: draws an arc and counts up the score ----
+function paintDial(el, score, accent, scoreNum){
+  const r=70, cx=85, cy=85, circ=Math.PI*r, pct=Math.min(1, score/10);
+  const id = 'd'+Math.random().toString(36).slice(2,8);
+  el.innerHTML = `<svg viewBox="0 0 170 100" width="100%">
+    <path d="M ${cx-r} ${cy} A ${r} ${r} 0 0 1 ${cx+r} ${cy}" fill="none" stroke="rgba(212,175,55,.18)" stroke-width="10" stroke-linecap="round"/>
+    <path id="${id}a" d="M ${cx-r} ${cy} A ${r} ${r} 0 0 1 ${cx+r} ${cy}" fill="none" stroke="${accent}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${circ}"/>
+    <line id="${id}n" x1="${cx}" y1="${cy}" x2="${cx-r*0.78}" y2="${cy}" stroke="${accent}" stroke-width="2"/>
+    <circle cx="${cx}" cy="${cy}" r="4" fill="${accent}"/></svg>`;
+  const arc = el.querySelector(`#${id}a`), needle = el.querySelector(`#${id}n`);
+  const dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 1400, t0 = performance.now();
+  (function frame(now){
+    const t = Math.min(1, (now-t0)/dur), e = 1-Math.pow(1-t,4);
+    arc.setAttribute('stroke-dashoffset', circ - e*pct*circ);
+    const a = -180 + e*pct*180;
+    needle.setAttribute('x2', cx + r*0.78*Math.cos(a*Math.PI/180));
+    needle.setAttribute('y2', cy + r*0.78*Math.sin(a*Math.PI/180));
+    if(scoreNum) scoreNum.textContent = (e*score).toFixed(1);
+    if(t < 1) requestAnimationFrame(frame);
+  })(t0);
+}
+
+// ---- reveal on scroll, painting dials the first time each block appears ----
+const seen = new WeakSet();
+const revealObs = new IntersectionObserver((entries, obs) => entries.forEach(entry => {
+  if(!entry.isIntersecting) return;
+  const el = entry.target;
+  el.classList.add('is-visible');
+  if(!seen.has(el)){
+    seen.add(el);
+    const dial = el.querySelector('.dial[data-score]');
+    if(dial) paintDial(dial, +dial.dataset.score, dial.dataset.accent, el.querySelector('.score .num'));
+  }
+  obs.unobserve(el);
+}), { threshold: 0.2 });
+document.querySelectorAll('.card, .exhibit-head').forEach(el => revealObs.observe(el));
+
+const miniObs = new IntersectionObserver((entries, obs) => entries.forEach((entry, i) => {
+  if(!entry.isIntersecting) return;
+  const el = entry.target;
+  el.classList.add('is-visible');
+  setTimeout(() => paintDial(el.querySelector('.dial'), +el.dataset.score, el.dataset.accent), i*90);
+  obs.unobserve(el);
+}), { threshold: 0.3 });
+document.querySelectorAll('.overview-cell').forEach(el => miniObs.observe(el));
+
+// ---- sliding nav indicator, follows the active section ----
+const links = [...document.querySelectorAll('.index a')], indicator = $('#navIndicator');
+const place = a => a && (indicator.style.left = a.offsetLeft+'px', indicator.style.width = a.offsetWidth+'px');
+const sectionObs = new IntersectionObserver(entries => entries.forEach(entry => {
+  if(!entry.isIntersecting) return;
+  const link = links.find(a => a.dataset.target === entry.target.id);
+  links.forEach(a => a.classList.remove('is-active'));
+  if(link){ link.classList.add('is-active'); place(link); }
+}), { threshold: 0.5 });
+document.querySelectorAll('.exhibit').forEach(s => sectionObs.observe(s));
+
+place(links[0]);
+window.addEventListener('resize', () => place(links.find(a => a.classList.contains('is-active'))));
+</script>
+</body>
+</html>
